@@ -1,0 +1,15 @@
+{
+  "name": "incendios-argentina-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "python scripts/prepare_data.py",
+    "dev": "python scripts/prepare_data.py && observable preview",
+    "build": "python scripts/prepare_data.py && observable build"
+  },
+  "dependencies": {
+    "@observablehq/framework": "1.13.4",
+    "d3": "7.9.0",
+    "topojson-client": "3.1.0"
+  }
+}

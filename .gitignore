@@ -1,0 +1,14 @@
+incendios-en-argentina-2020.tar
+dashboard/node_modules/
+dashboard/dist/
+dashboard/src/.observablehq/
+dashboard/src/data/generated/
+dashboard/src/data/argentina.topojson
+dashboard/src/data/argentina-outline.geojson
+.pnpm-store/
+/[0-9]*@*.js
+/index.html
+/index.js
+/inspector.css
+/package.json
+/runtime.js
