@@ -22,12 +22,27 @@ const defaultEnd = source.meta.lastDate;
 const defaultStart = `${Math.max(2019, Number(defaultEnd.slice(0, 4)) - 1)}-${defaultEnd.slice(5)}`;
 const startInput = Inputs.date({label: "Desde", value: defaultStart, min: source.meta.firstDate, max: source.meta.lastDate});
 const endInput = Inputs.date({label: "Hasta", value: defaultEnd, min: source.meta.firstDate, max: source.meta.lastDate});
+```
+
+```js
 const selectedStart = Generators.input(startInput);
+```
+
+```js
 const selectedEnd = Generators.input(endInput);
-const fromDate = selectedStart <= selectedEnd ? selectedStart : selectedEnd;
-const toDate = selectedStart <= selectedEnd ? selectedEnd : selectedStart;
-const from = fromDate.toISOString().slice(0, 10);
-const to = toDate.toISOString().slice(0, 10);
+```
+
+```js
+const inputDate = (value) => {
+  const text = String(value);
+  return /^d{4}-d{2}-d{2}$/.test(text) ? text : new Date(value).toISOString().slice(0, 10);
+};
+const selectedStartDate = inputDate(selectedStart);
+const selectedEndDate = inputDate(selectedEnd);
+const from = selectedStartDate <= selectedEndDate ? selectedStartDate : selectedEndDate;
+const to = selectedStartDate <= selectedEndDate ? selectedEndDate : selectedStartDate;
+const fromDate = new Date(`${from}T00:00:00Z`);
+const toDate = new Date(`${to}T00:00:00Z`);
 const epoch = new Date("2019-01-01T00:00:00Z");
 const firstDay = Math.round((fromDate - epoch) / 86400000);
 const lastDay = Math.round((toDate - epoch) / 86400000);
