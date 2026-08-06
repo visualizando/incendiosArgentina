@@ -111,7 +111,7 @@ const selectedDays = filteredDaily.length;
     <div><span>Distribución espacial</span><h2>Actividad térmica del período</h2></div>
     <p>El tamaño representa cantidad de detecciones; el color, el FRP máximo observado.</p>
   </div>
-  <div class="map-wrap">${resize((width) => fireMap(mapCells, argentina, {width, height: Math.max(480, Math.min(700, width * 0.66))}))}</div>
+  <div class="map-wrap">${fireMap(mapCells, argentina, {width: 1080, height: 650})}</div>
   <div class="legend"><span>FRP máximo</span><i></i><small>menor</small><div class="gradient"></div><small>mayor</small></div>
 </div>
 
